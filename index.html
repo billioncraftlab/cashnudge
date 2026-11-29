@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cash Nudge — Offline-First Payment &amp; Follow-Up Log</title>
+  <style>
+  :root {
+    --bg: #F8FAFC;
+    --surface: #FFFFFF;
+    --surface-subtle: #F1F5F9;
+    --border: #E2E8F0;
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --text-muted: #64748B;
+    --primary: #2563EB;
+    --primary-hover: #1D4ED8;
+    --primary-soft: #EFF6FF;
+    --accent: #3B82F6;
+    --wave: #60A5FA;
+    --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .nav-wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text-primary);
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: -0.02em;
+  }
+  .brand-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: var(--primary-soft);
+    border: 1px solid rgba(37, 99, 235, 0.2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  nav a {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 4px 2px;
+    border-bottom: 2px solid transparent;
+  }
+  nav a:hover, nav a.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+  }
+  main {
+    max-width: 860px;
+    margin: 32px auto 64px;
+    padding: 0 20px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: var(--shadow);
+  }
+  .pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary);
+    background: var(--primary-soft);
+    border: 1px solid rgba(37, 99, 235, 0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .meta {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  h2 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 26px 0 10px;
+    color: var(--text-primary);
+  }
+  p {
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+    font-size: 15px;
+  }
+  ul, ol {
+    margin: 8px 0 16px 22px;
+    color: var(--text-secondary);
+    font-size: 15px;
+  }
+  li { margin-bottom: 7px; }
+  strong { color: var(--text-primary); }
+  .callout {
+    background: var(--primary-soft);
+    border-left: 4px solid var(--primary);
+    padding: 14px 16px;
+    border-radius: 0 10px 10px 0;
+    margin: 18px 0;
+    font-size: 14.5px;
+    color: var(--text-primary);
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+    margin: 18px 0;
+  }
+  .mini-card {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .mini-card h3 {
+    font-size: 15.5px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--text-primary);
+  }
+  .btn {
+    display: inline-block;
+    background: var(--primary);
+    color: #FFFFFF;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14.5px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    margin-top: 8px;
+    margin-right: 8px;
+  }
+  .btn:hover { background: var(--primary-hover); }
+  .btn-outline {
+    background: var(--surface);
+    color: var(--primary);
+    border: 1px solid rgba(37, 99, 235, 0.3);
+  }
+  footer {
+    max-width: 860px;
+    margin: 0 auto 40px;
+    padding: 18px 20px 0;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  footer a { color: var(--primary); text-decoration: none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="nav-wrap">
+    <a href="index.html" class="brand">
+      <span class="brand-badge"><svg width="22" height="22" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M16 4C9.37258 4 4 8.92487 4 15C4 17.8135 5.14635 20.3812 7.03326 22.3271L5.6 27.2L10.8712 25.3358C12.4487 25.7686 14.1879 26 16 26C22.6274 26 28 21.0751 28 15C28 8.92487 22.6274 4 16 4Z" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12.2 19.2V10.8L19.8 19.2V10.8" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></span>
+      <span>Cash Nudge</span>
+    </a>
+    <nav>
+      <a href="index.html" class="active">Overview</a>
+      <a href="user-guide.html" class="">User Guide</a>
+      <a href="privacy-policy.html" class="">Privacy Policy</a>
+      <a href="terms-of-use.html" class="">Terms of Use</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="card">
+    <span class="pill">Offline First &middot; No Account Needed</span>
+    <h1>Cash Nudge</h1>
+    <p class="meta">Developed by <strong>BILLION CRAFT LAB</strong> &middot; Android Utility for Freelancers, Solo Contractors &amp; Small Businesses</p>
+
+    <p><strong>Cash Nudge</strong> is a fast, clutter-free payment due and follow-up reminder log built for solo professionals and small businesses. Track pending client payments, log partial or full settlements, and send polite, gentle, or firm payment reminders via WhatsApp, SMS, or copy-paste—with zero mandatory login or cloud account required.</p>
+
+    <div class="grid-2">
+      <div class="mini-card">
+        <h3>Offline-First Local Storage</h3>
+        <p>Your client names, amounts owed, due dates, and payment logs are stored directly on your device so you can access and update your queue anywhere.</p>
+      </div>
+      <div class="mini-card">
+        <h3>One-Tap Escalating Nudges</h3>
+        <p>Send pre-formatted 1st Polite, 2nd Gentle, or 3rd+ Firm reminders using your chosen currency and dynamic placeholders.</p>
+      </div>
+      <div class="mini-card">
+        <h3>Full &amp; Partial Payments</h3>
+        <p>Record full settlements or partial installments right from the Due queue and track cleared balances in your Settled log and Overview summaries.</p>
+      </div>
+      <div class="mini-card">
+        <h3>Free + Optional Pro Upgrade</h3>
+        <p>Start immediately with unlimited client tracking supported by non-intrusive ads, or upgrade to <strong>Cash Nudge Pro</strong> ($14.99 Lifetime or $2.99/month) for an ad-free experience.</p>
+      </div>
+    </div>
+
+    <div style="margin-top: 20px;">
+      <a href="user-guide.html" class="btn">Read User Guide</a>
+      <a href="privacy-policy.html" class="btn btn-outline">Privacy Policy</a>
+      <a href="terms-of-use.html" class="btn btn-outline">Terms of Use</a>
+    </div>
+  </div>
+</main>
+<footer>
+  <span>&copy; 2026 BILLION CRAFT LAB. All rights reserved.</span>
+  <span>
+    <a href="privacy-policy.html">Privacy Policy</a> &middot;
+    <a href="terms-of-use.html">Terms of Use</a> &middot;
+    <a href="user-guide.html">User Guide</a>
+  </span>
+</footer>
+</body>
+</html>
